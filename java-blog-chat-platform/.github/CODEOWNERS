@@ -1,0 +1,56 @@
+# Code Owners
+# These owners will be automatically requested for review when someone opens a pull request
+# that modifies code in paths that match the patterns below
+
+# Default owners for everything in the repo
+# * @yourorg/core-team
+
+# Security-sensitive files require security team review
+/.env.example @yourorg/security-team
+/.gitignore @yourorg/security-team
+/SECURITY*.md @yourorg/security-team
+
+# Backend security configurations
+/blog-service/src/main/java/**/security/** @yourorg/security-team @yourorg/backend-team
+/chat-service/src/main/java/**/security/** @yourorg/security-team @yourorg/backend-team
+/api-gateway/src/main/java/**/config/** @yourorg/security-team @yourorg/backend-team
+
+# Authentication and authorization
+/blog-service/src/main/java/**/controller/AuthController.java @yourorg/security-team @yourorg/backend-team
+/blog-service/src/main/java/**/service/AuthService.java @yourorg/security-team @yourorg/backend-team
+/blog-service/src/main/java/**/dto/*Request.java @yourorg/backend-team
+/blog-service/src/main/java/**/dto/*Response.java @yourorg/backend-team
+
+# Database migrations require review
+/blog-service/src/main/resources/db/migration/** @yourorg/database-team @yourorg/backend-team
+/chat-service/src/main/resources/db/migration/** @yourorg/database-team @yourorg/backend-team
+
+# Configuration files
+/blog-service/src/main/resources/application*.yml @yourorg/devops-team @yourorg/backend-team
+/chat-service/src/main/resources/application*.yml @yourorg/devops-team @yourorg/backend-team
+/api-gateway/src/main/resources/application*.yml @yourorg/devops-team @yourorg/backend-team
+
+# Frontend authentication
+/frontend/src/services/auth.js @yourorg/security-team @yourorg/frontend-team
+/frontend/src/services/api.js @yourorg/frontend-team
+/frontend/src/components/auth/** @yourorg/security-team @yourorg/frontend-team
+
+# Docker and deployment
+/docker-compose.yml @yourorg/devops-team
+/**/Dockerfile @yourorg/devops-team
+/.dockerignore @yourorg/devops-team
+
+# CI/CD pipelines
+/.github/workflows/** @yourorg/devops-team
+/.github/dependabot.yml @yourorg/devops-team
+
+# Documentation
+/README.md @yourorg/documentation-team
+/DEPLOYMENT.md @yourorg/devops-team @yourorg/documentation-team
+/CI_CD.md @yourorg/devops-team @yourorg/documentation-team
+/AUTHENTICATION_GUIDE.md @yourorg/security-team @yourorg/documentation-team
+
+# Build configuration
+/**/pom.xml @yourorg/backend-team
+/frontend/package.json @yourorg/frontend-team
+/frontend/package-lock.json @yourorg/frontend-team

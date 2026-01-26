@@ -1,13 +1,14 @@
+import os
+from dotenv import load_dotenv
+
+# Load environment variables first
+load_dotenv()
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from strawberry.fastapi import GraphQLRouter
 from schema import schema
-import os
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
 
 # Create the FastAPI app
 app = FastAPI()

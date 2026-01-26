@@ -1,6 +1,6 @@
 fastapi
 uvicorn
 strawberry-graphql
-google-generativeai
+google-genai
 python-dotenv
 requests

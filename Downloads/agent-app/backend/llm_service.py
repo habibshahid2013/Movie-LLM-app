@@ -1,17 +1,11 @@
 import os
-import google.generativeai as genai
+from google import genai
 import json
 from typing import List, Optional
 from sandbox import AgentSandbox
 
 # Configure the Gemini API
-# We need to make sure the API key is set in the environment
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if GEMINI_API_KEY:
-    genai.configure(api_key=GEMINI_API_KEY)
-else:
-    print("Warning: GEMINI_API_KEY not found in environment variables.")
 
 def search_movies_with_llm(query: str) -> List[dict]:
     """
@@ -25,7 +19,7 @@ def search_movies_with_llm(query: str) -> List[dict]:
         ]
 
     try:
-        model = genai.GenerativeModel('gemini-pro')
+        client = genai.Client(api_key=GEMINI_API_KEY)
         
         # Craft a prompt to get a structured JSON response
         prompt = f"""
@@ -39,7 +33,10 @@ def search_movies_with_llm(query: str) -> List[dict]:
         Do not include any markdown formatting (like ```json), just the raw JSON string.
         """
 
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model='gemini-2.0-flash',
+            contents=prompt
+        )
         content = response.text
         
         # Clean up potential markdown code blocks if the LLM adds them despite instructions

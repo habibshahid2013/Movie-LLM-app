@@ -48,6 +48,13 @@ def search_movies_with_llm(query: str) -> List[dict]:
         # Use simple sandbox to validate response structure
         sandbox = AgentSandbox()
         movies = sandbox.validate_and_parse_response(content.strip())
+        
+        # Enrich with poster URLs
+        import urllib.parse
+        for movie in movies:
+            encoded_title = urllib.parse.quote(movie.get("title", ""))
+            movie["poster_url"] = f"https://tse2.mm.bing.net/th?q={encoded_title}+movie+poster&w=300&h=450&c=7&rs=1&p=0"
+            
         return movies
 
     except Exception as e:

@@ -10,6 +10,7 @@ const SEARCH_MOVIES = gql`
         year
         description
         director
+        posterUrl
     }
   }
 `;

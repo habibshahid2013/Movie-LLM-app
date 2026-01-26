@@ -8,6 +8,7 @@ class Movie:
     year: str
     description: str
     director: Optional[str] = None
+    poster_url: Optional[str] = None
 
 @strawberry.type
 class Query:
@@ -22,7 +23,8 @@ class Query:
                 title=m.get("title", "Unknown"), 
                 year=m.get("year", "N/A"), 
                 description=m.get("description", ""),
-                director=m.get("director")
+                director=m.get("director"),
+                poster_url=m.get("poster_url")
             ) 
             for m in results
         ]

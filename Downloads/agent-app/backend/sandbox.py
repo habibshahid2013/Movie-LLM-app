@@ -36,7 +36,8 @@ class AgentSandbox:
                     "title": self._sanitize_string(item.get("title", "")),
                     "year": str(item.get("year", "N/A")), # Force string
                     "description": self._sanitize_string(item.get("description", "")),
-                    "director": self._sanitize_string(item.get("director", "Unknown"))
+                    "director": self._sanitize_string(item.get("director", "Unknown")),
+                    "poster_url": item.get("poster_url") # Allowed to pass through or be added later
                 }
                 clean_data.append(clean_item)
                 

@@ -46,7 +46,7 @@ function App() {
         {error && <div className="error">Something went wrong. Try again.</div>}
         
         {data && data.searchMovies && (
-          <div className="movie-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px', padding: '20px' }}>
             {data.searchMovies.map((movie, index) => (
               <MovieCard key={index} movie={movie} />
             ))}

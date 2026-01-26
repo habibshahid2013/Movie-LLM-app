@@ -68,6 +68,18 @@ npm run dev
 
 The frontend will run at `http://localhost:5173`.
 
+## Deployment
+
+The application is configured for deployment on [Vercel](https://vercel.com).
+
+To deploy:
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run `vercel deploy` in the root directory.
+3. Add your `GEMINI_API_KEY` in the Vercel Project Settings (Environment Variables).
+
+**Deployed Link**: [Insert Vercel Link Here]
+
 ## Sandbox Implementation
 
 To satisfy the requirement of sandboxing untrusted LLM actions, the backend implements an `AgentSandbox` class in `backend/sandbox.py`. This sandbox acts as a middleware that:

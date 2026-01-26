@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/graphql",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/frontend/index.html"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Test Log - Movie Search Agent App
+
+[TEST RUN 1]
+Action: Search for "Action movies starring Keanu Reeves"
+Result: Success. Returned 5 movies.
+Logs:
+INFO:     127.0.0.1:63342 - "POST /graphql HTTP/1.1" 200 OK
+Response: [{"title": "John Wick", "year": "2014", ...}, ...]
+
+[QUESTION ANSWER]
+Q: Why is it ideal to sandbox an "untrusted" agent action?
+
+A: Sandboxing untrusted agent actions (like those driven by an LLM) is critical for several security and stability reasons:
+
+1. **Prompt Injection & Jailbreaking**: LLMs can be tricked into generating malicious payloads. A sandbox ensures that even if the LLM generates harmful code or queries (e.g., SQL injection strings or XSS vectors), they are contained or neutralized before affecting the core system or the user's browser.
+
+2. **Unpredictable Output**: LLMs are non-deterministic. They might halluciation data structures or return invalid formats that could crash the application. A sandbox layer (like the one implemented in `backend/sandbox.py`) validates the output structure and types before the application attempts to process it.
+
+3. **Resource Control**: If the agent were allowed to execute code (e.g., Python REPL), a sandbox prevents it from accessing the file system, network, or consuming infinite resources (CPU/RAM loops).
+
+In this project, I implemented a data-validation sandbox to ensure that the "untrusted" text generation from Gemini is strictly parsed, sanitized, and validated against a schema before being sent to the client.

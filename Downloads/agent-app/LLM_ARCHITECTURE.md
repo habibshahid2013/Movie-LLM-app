@@ -1,6 +1,6 @@
 # LLM Architecture & Usage
 
-This document explains how the **Movie Search Agent** utilizes Google's Gemini LLM to provide intelligent movie recommendations.
+This document explains how the **Movie-LLM-app** utilizes Google's Gemini LLM to provide intelligent movie recommendations.
 
 ## Core Technology
 

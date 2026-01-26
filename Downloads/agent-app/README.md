@@ -1,6 +1,6 @@
-# NetSearch - AI Movie Explorer
+# Movie-LLM-app
 
-NetSearch is a movie discovery application that leverages Generative AI (Google Gemini) to allow users to search for movies using natural language queries (e.g., "Cyberpunk movies from the 80s"). It features a Netflix-style interface built with React and a Python FastAPI backend served via GraphQL.
+Movie-LLM-app is a movie discovery application that leverages Generative AI (Google Gemini) to allow users to search for movies using natural language queries (e.g., "Cyberpunk movies from the 80s"). It features a Netflix-style interface built with React and a Python FastAPI backend served via GraphQL.
 
 ## Project Structure
 

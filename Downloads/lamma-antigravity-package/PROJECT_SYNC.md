@@ -1,5 +1,5 @@
 # PROJECT_SYNC.md - Lamma+ Development Status
-## Last Updated: 2026-02-03 (Session 4)
+## Last Updated: 2026-02-06 (Session 7)
 
 This file is the **source of truth** for syncing between Claude Chat (planning) and Claude Code (implementation).
 
@@ -120,9 +120,120 @@ app/creator/[slug]/
 - [x] Connect follow button to Firestore `users/{uid}/following` — Wired `useFollow` hook + `ActionGateModal` into `CreatorProfileClient.tsx`
 - [x] Wire follow button into `CreatorCard.tsx` — Uses `useFollow` hook internally as fallback, with auth gate for unauthenticated users
 
+### Priority 9: Mobile Responsiveness Audit — COMPLETE (Session 6)
+- [x] Creator profile page — cover image, avatar, title, tabs all responsive at 375px
+- [x] Home screen — card grid no longer overflows, skeleton loaders match card widths
+- [x] Search page — filter chips, language pills, gender toggle all meet 44px touch targets
+- [x] Onboarding flow — interest pills and follow buttons meet WCAG touch targets (min-h-[44px])
+- [x] Bottom navigation — touch targets adequate, `safe-bottom` CSS class now defined
+- [x] iOS safe area — viewport `viewportFit: 'cover'` added to layout.tsx
+- [x] Missing CSS utilities — `.safe-bottom` and `.scrollbar-hide` added to globals.css
+
+### Priority 10: Data Quality Audit — COMPLETE (Session 6-7)
+- [x] Audited 10 random creators from seed data
+- [x] Fixed: Boonaa Mohammed — wrong country/region/language (was SO/east_africa/Somali, now CA/americas/English)
+- [x] Fixed: Omar Suleiman — bogus YouTube URL (@yaborhereareany → @OmarSuleiman)
+- [x] Fixed: Dave Chappelle — removed fake Muslim Central podcast link
+- [x] Enriched all 68 creators with bios (100% coverage, was 28%)
+- [x] Added YouTube links for 26 creators (was 1)
+- [x] Added Twitter links for 20 creators (was 0)
+- [x] Added Instagram links for 28 creators (was 0)
+- [x] Added website links for 17 creators (was 0)
+- [x] Removed bogus muslimcentral podcast links for non-scholar entertainers/politicians
+
+### Priority 11: Creator Database Expansion — IN PROGRESS (Session 7)
+- [x] Expanded database from 68 to 210 creators (+142 new profiles)
+- [x] Added creators across all 8 regions with proper distribution
+- [x] Created expansion script (`scripts/expand-creators.mjs`) for automated data insertion
+- [x] Created enrichment script (`scripts/enrich-creators.mjs`) for batch social link updates
+- [x] Build passes, pushed to both branches
+- [ ] Continue expanding toward 500 profile target (~290 more needed)
+- [ ] Research and add verified social media links for new creators
+
 ---
 
 ## RECENT CHANGES LOG
+
+### 2026-02-06 — Data Enrichment & Database Expansion (Session 7)
+
+**Context:** Creator data had systemic quality issues (no bios, no social links, bogus podcast links). Goal is 500 creator profiles. Started with 68, now at 210.
+
+**Data Enrichment (68 existing creators):**
+1. **Bios** — Added `note` field for all 68 creators (was 19/68 = 28%, now 68/68 = 100%)
+2. **YouTube** — Added links for 26 creators (was 1)
+3. **Twitter** — Added links for 20 creators (was 0)
+4. **Instagram** — Added links for 28 creators (was 0)
+5. **Website** — Added links for 17 creators (was 0)
+6. **Bogus links removed** — Removed fake `feeds.muslimcentral.com` podcast links from 11 non-scholar creators (entertainers, politicians, athletes)
+7. **Enrichment script** — Created `scripts/enrich-creators.mjs` for programmatic batch updates
+
+**Database Expansion (68 → 210 creators):**
+Added 142 new creator profiles across all regions:
+- West Africa (25): Nigeria, Ghana, Senegal, Mali, Gambia
+- North Africa (21): Egypt, Morocco, Tunisia, Algeria, Libya
+- South Asia (37): India, Pakistan, Bangladesh, Sri Lanka
+- Southeast Asia (22): Indonesia, Malaysia, Philippines, Singapore
+- Middle East (29): Saudi Arabia, UAE, Kuwait, Jordan, Palestine, Turkey
+- East Africa (14): Somalia, Kenya, Tanzania, Ethiopia
+- Europe (19): UK, France, Germany, Netherlands, Sweden, Bosnia
+- Americas (43): USA, Canada
+
+**Regional distribution after expansion:**
+- Americas: 43 (20%), South Asia: 37 (18%), Middle East: 29 (14%)
+- West Africa: 25 (12%), Southeast Asia: 22 (10%), North Africa: 21 (10%)
+- Europe: 19 (9%), East Africa: 14 (7%)
+
+**Scripts added:**
+- `scripts/enrich-creators.mjs` — Batch social link enrichment for existing creators
+- `scripts/expand-creators.mjs` — Automated insertion of new creator profiles by region
+
+**Files changed:**
+- `lib/data/creators.ts` — Expanded from 2108 lines to ~5000+ lines (68 → 210 creators)
+- `scripts/enrich-creators.mjs` — New enrichment script
+- `scripts/expand-creators.mjs` — New expansion script
+
+**Build:** Passes locally with no errors. Pushed to both branches.
+
+**Commits:**
+- `4d46bdc` — Enrich all 68 creators with bios, YouTube, and social links
+- `8407f88` — Expand creator database from 68 to 210 profiles
+
+### 2026-02-03 — Mobile Responsiveness & Data Quality Audit (Session 6)
+
+**Context:** MVP is feature complete. Two parallel audits were performed: (1) Mobile responsiveness at 375px viewport width, and (2) Data quality check on 10 random creators from seed data.
+
+**Mobile Responsiveness Fixes:**
+1. **CreatorCard.tsx** — Card width `w-44` caused overflow at 375px (2 cards + gap + padding = 400px > 375px). Changed to `w-40 sm:w-44`. Share button touch target increased (`p-1.5` → `p-2`). Card padding reduced on mobile (`p-3 sm:p-4`).
+2. **CreatorProfileClient.tsx** — Cover image `h-48` → `h-36 sm:h-48` (was 51% of viewport). Avatar `w-32` → `w-24 sm:w-32`. Overlap `-mt-20` → `-mt-14 sm:-mt-20`. Title `text-3xl` → `text-2xl sm:text-3xl`. Tab navigation: added `snap-x snap-mandatory -mx-4 px-4` for horizontal scroll snap.
+3. **SearchScreen.tsx** — Filter chips: `text-[10px]` → `text-xs`, X buttons `w-3` → `w-3.5` with padding. Language pills: `py-1.5 text-[10px]` → `py-2 text-xs`. Results grid: `gap-4` → `gap-3`.
+4. **SuggestedCreators.tsx** — Follow button: `py-2` → `py-2.5` with `min-h-[44px]` for WCAG touch targets.
+5. **InterestsSelection.tsx** — Pill buttons: `px-6 py-3` → `px-5 py-3.5` with `min-h-[44px]`.
+6. **globals.css** — Added `.safe-bottom` (iOS safe area inset) and `.scrollbar-hide` utility classes that were used but never defined.
+7. **layout.tsx** — Added `Viewport` export with `viewportFit: 'cover'` for iOS safe area support.
+8. **HomeScreen.tsx** — Skeleton loader widths updated to match responsive cards (`w-44` → `w-40 sm:w-44`).
+
+**Data Quality Fixes:**
+1. **Boonaa Mohammed** — Wrong region/country/language. He's Canadian (Ethiopian descent), not Somali. Fixed: region `east_africa` → `americas`, country `SO` → `CA`, flag 🇸🇴 → 🇨🇦, removed `Somali` from languages.
+2. **Omar Suleiman** — YouTube URL was bogus (`@yaborhereareany`). Fixed to `@OmarSuleiman`.
+3. **Dave Chappelle** — Had fake Muslim Central podcast link (Muslim Central hosts Islamic lectures, not comedy). Removed link, updated note.
+
+**Systemic Data Issues Found (not fixed — needs future batch):**
+- Most creators only have auto-generated `feeds.muslimcentral.com/{slug}` podcast links
+- 8/10 creators have no bio/note field
+- Only 1/10 creators had a YouTube socialLinks entry (and it was wrong)
+
+**Files changed:**
+- `components/ui/CreatorCard.tsx` — Responsive widths, touch targets
+- `app/creator/[slug]/CreatorProfileClient.tsx` — Responsive cover, avatar, tabs
+- `components/main/SearchScreen.tsx` — Touch targets, filter chips
+- `components/main/HomeScreen.tsx` — Skeleton loader widths
+- `components/onboarding/SuggestedCreators.tsx` — Touch targets
+- `components/onboarding/InterestsSelection.tsx` — Touch targets
+- `app/globals.css` — Added safe-bottom and scrollbar-hide
+- `app/layout.tsx` — Added Viewport export
+- `lib/data/creators.ts` — Fixed 3 creator data errors
+
+**Build:** Passes locally with no errors.
 
 ### 2026-02-03 — Follow System Wiring (Session 5)
 
@@ -216,6 +327,9 @@ app/creator/[slug]/
 4. **Vercel branch situation** — Both `main` and `vercel/set-up-vercel-web-analytics-in-m9kl9x` must stay synced. Any push to `main` should also be pushed to the Vercel branch.
 5. ~~**Following system**~~ — **RESOLVED (Session 5)**: Follow button on creator profile and all CreatorCards now use Firestore-backed `useFollow` hook with auth gate for unauthenticated users.
 6. ~~**Engagement tracking**~~ — **RESOLVED (Session 4/5)**: `EngagementWrapper` already wired into app layout with page view tracking, session timing, and email capture modal.
+7. ~~**Mobile responsiveness**~~ — **RESOLVED (Session 6)**: Full audit at 375px viewport. Fixed card overflow, touch targets, iOS safe areas, tab scrolling, and missing CSS utilities.
+8. ~~**Data quality — systemic**~~ — **RESOLVED (Session 7)**: All 68 original creators now have bios (100% coverage). YouTube, Twitter, Instagram, website links added where available. Bogus podcast links removed from non-scholars. Database expanded to 210 creators.
+9. **Database expansion** — Currently at 210 creators, target is 500. Need ~290 more profiles across all categories and regions.
 
 ---
 
@@ -256,6 +370,7 @@ lamma-app/
 │   ├── seo.ts                # Central SEO configuration
 │   ├── types/creator.ts      # Creator type definitions
 │   ├── utils/links.ts        # URL sanitization, platform detection
+│   ├── data/creators.ts      # Static seed data (210 creators)
 │   ├── image-fetcher.ts      # Auto-fetch creator images
 │   ├── youtube.ts            # YouTube API integration
 │   └── podcast.ts            # Podcast API integration
@@ -266,7 +381,9 @@ lamma-app/
 │   ├── favicon.svg
 │   └── icon.svg
 ├── scripts/
-│   └── seed-creators.ts      # CLI seeding script
+│   ├── seed-creators.ts      # CLI seeding script
+│   ├── enrich-creators.mjs   # Batch social link enrichment
+│   └── expand-creators.mjs   # Automated creator expansion by region
 ├── .nvmrc                    # Node 24
 ├── next.config.ts            # Performance optimizations
 ├── tailwind.config.ts        # Brand colors
@@ -350,6 +467,6 @@ Before switching between Claude Chat and Claude Code:
 
 ---
 
-*Last sync by: Claude Code (Session 5)*
-*Last sync date: 2026-02-03*
-*Next action: Stripe integration for premium subscriptions, then production deploy and final QA*
+*Last sync by: Claude Code (Session 7)*
+*Last sync date: 2026-02-06*
+*Next action: Continue database expansion toward 500 profiles, Stripe integration, production deploy*
